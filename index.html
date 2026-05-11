@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HEVC Variant Checker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <div class="brand-block">
+          <h1>HEVC Support Checker</h1>
+        </div>
+
+        <section class="environment-panel">
+          <div class="environment-heading">
+            <div>
+              <p class="panel-label">Runtime</p>
+              <h2 id="browserSummary">Browser を確認中</h2>
+            </div>
+            <a
+              class="reference-link"
+              href="https://webcodecsfundamentals.org/datasets/codec-support-table/#hevc-h265"
+              target="_blank"
+              rel="noreferrer"
+            >
+              HEVC reference
+            </a>
+          </div>
+
+          <div class="runtime-chip-grid">
+            <span id="secureContextChip" class="runtime-chip" data-state="neutral">
+              <span class="chip-label">Secure context</span>
+              <strong id="secureContextStatus">確認中</strong>
+            </span>
+            <span id="decoderApiChip" class="runtime-chip" data-state="neutral">
+              <span class="chip-label">WebCodecs</span>
+              <strong id="decoderApiStatus">確認中</strong>
+            </span>
+            <span id="mediaSourceApiChip" class="runtime-chip" data-state="neutral">
+              <span class="chip-label">MSE</span>
+              <strong id="mediaSourceApiStatus">確認中</strong>
+            </span>
+            <span id="mediaCapabilitiesApiChip" class="runtime-chip" data-state="neutral">
+              <span class="chip-label">MediaCapabilities</span>
+              <strong id="mediaCapabilitiesApiStatus">確認中</strong>
+            </span>
+          </div>
+
+          <details class="ua-details">
+            <summary>User agent</summary>
+            <div id="userAgentValue" class="user-agent">読み込み中</div>
+          </details>
+        </section>
+      </header>
+
+      <main class="workspace">
+        <aside class="sidebar">
+          <section class="panel">
+            <div class="section-head">
+              <p class="panel-label">Matrix</p>
+              <h2>Conditions</h2>
+            </div>
+
+            <div class="filter-block">
+              <fieldset class="inline-group">
+                <legend>Sample entry</legend>
+                <label><input type="checkbox" name="prefixFilter" value="hev1" checked /> <code>hev1</code></label>
+                <label><input type="checkbox" name="prefixFilter" value="hvc1" checked /> <code>hvc1</code></label>
+              </fieldset>
+
+              <fieldset class="inline-group">
+                <legend>Profile group</legend>
+                <label><input type="checkbox" name="groupFilter" value="1.6" checked /> <code>1.6</code></label>
+                <label><input type="checkbox" name="groupFilter" value="2.4" checked /> <code>2.4</code></label>
+              </fieldset>
+
+              <fieldset class="inline-group">
+                <legend>Tier / Level</legend>
+                <div id="tierLevelFilters" class="level-grid"></div>
+              </fieldset>
+            </div>
+
+            <div class="button-row">
+              <button type="button" id="runSweepButton">Run Matrix</button>
+            </div>
+
+            <p id="selectionSummary" class="selection-summary">選択中: 84 variants</p>
+          </section>
+        </aside>
+
+        <section class="content">
+          <section class="panel metrics-panel">
+            <div class="section-head metrics-head">
+              <div>
+                <p class="panel-label">Overview</p>
+                <h2>Summary</h2>
+              </div>
+            </div>
+
+            <div class="metric-grid">
+              <article class="metric-card">
+                <span class="metric-label">Rows</span>
+                <strong id="testedCount">0</strong>
+              </article>
+              <article class="metric-card">
+                <span class="metric-label">WebCodecs decode</span>
+                <strong id="decoderSupportedCount">0</strong>
+              </article>
+              <article class="metric-card">
+                <span class="metric-label">HTML video</span>
+                <strong id="canPlayTypeSupportedCount">0</strong>
+              </article>
+              <article class="metric-card">
+                <span class="metric-label">MSE</span>
+                <strong id="isTypeSupportedCount">0</strong>
+              </article>
+              <article class="metric-card">
+                <span class="metric-label">MediaCapabilities</span>
+                <strong id="mediaCapabilitiesCount">0</strong>
+              </article>
+            </div>
+          </section>
+
+          <section class="panel table-panel" id="resultsPanel">
+            <div class="section-head table-head">
+              <div>
+                <p class="panel-label">Matrix</p>
+                <h2>Results</h2>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table role="grid">
+                <thead>
+                  <tr>
+                    <th>Codec string</th>
+                    <th>Sample entry</th>
+                    <th>Profile group</th>
+                    <th>Tier</th>
+                    <th>Level</th>
+                    <th>WebCodecs decode</th>
+                    <th>HTML video</th>
+                    <th>MSE</th>
+                    <th>MediaCapabilities</th>
+                  </tr>
+                </thead>
+                <tbody id="resultsBody">
+                  <tr>
+                    <td colspan="9" class="empty-row">まだチェックしていません。</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
